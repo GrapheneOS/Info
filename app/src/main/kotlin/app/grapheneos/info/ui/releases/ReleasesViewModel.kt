@@ -99,8 +99,7 @@ class ReleasesViewModel(
                         index <= currentOsChangelogIndex + 3
                     }.toMap()
 
-                    // Only update if there are changes to the number of changelogs
-                    if ((newEntries.count() - uiState.value.entries.size) != 0) {
+                    if (newEntries != uiState.value.entries) {
                         withContext(Dispatchers.Main) {
                             _uiState.value.entries.filterKeys {
                                 !newEntries.keys.contains(it)
