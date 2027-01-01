@@ -59,7 +59,10 @@ class ReleasesViewModel(
                 }
 
                 try {
-                    connection.useCaches = useCaches
+                    if (!useCaches) {
+                        // Revalidate rather than bypassing the cache so that it gets updated
+                        connection.setRequestProperty("Cache-Control", "max-age=0")
+                    }
 
                     connection.connect()
 
